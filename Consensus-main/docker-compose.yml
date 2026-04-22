@@ -1,0 +1,20 @@
+version: "3.9"
+
+services:
+  db_consensus:
+    build:
+      dockerfile:
+        database/Dockerfile
+    ports:
+      - "5488:5432"
+    expose:
+      - "5488"
+    command: -p 5488
+  consensus_web:
+    build:
+      dockerfile:
+        app_web/configs/Dockerfile
+    ports:
+      - "4009:4009"
+    depends_on:
+      - db_consensus
